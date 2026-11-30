@@ -1,90 +1,277 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#20130d">
-  <meta name="description" content="Step inside the interactive portfolio room of Mehmet Akif Duran, computer engineer and backend developer.">
-  <meta property="og:title" content="Mehmet Akif Duran">
-  <meta property="og:description" content="Explore my work through an interactive illustrated studio.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mehmetakifdurann.github.io/">
-  <meta property="og:image" content="https://mehmetakifdurann.github.io/assets/studio-room-v4.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>Mehmet Akif Duran</title>
-  <link rel="icon" type="image/png" href="assets/favicon-circle.png?v=20260908-1">
-  <link rel="apple-touch-icon" href="assets/favicon-circle.png?v=20260908-1">
-  <link rel="preload" as="image" href="assets/studio-room-v4.png">
-  <link rel="stylesheet" href="styles.css?v=20260908-1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mehmet Akif Duran — Backend &amp; Sistem Mühendisi</title>
+  <meta name="description" content="Mehmet Akif Duran — Bilgisayar Mühendisi, Backend ve Sistem Geliştirici Portfolyosu." />
+  <link rel="icon" type="image/png" href="assets/favicon-circle.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="loader" id="loader" aria-label="Loading the portfolio room">
-    <div class="loader__mark"><span></span></div>
-    <p>Setting up the room…</p>
-    <div class="loader__track"><i></i></div>
-  </div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">M</span>
+        <span class="brand-name">Mehmet Akif Duran</span>
+      </a>
+      <nav class="nav-links" aria-label="Ana Menü">
+        <a href="#systems" data-i18n="nav_systems">Sistemler &amp; Projeler</a>
+        <a href="#stack" data-i18n="nav_stack">Teknoloji Yığını</a>
+        <a href="#background" data-i18n="nav_background">Eğitim &amp; Liderlik</a>
+        <a href="#contact" data-i18n="nav_contact">İletişim</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="langToggle" class="btn-lang" type="button" aria-label="Dil Değiştir">EN</button>
+        <a id="cvDownloadNav" href="assets/Mehmet_Akif_Duran_CV.pdf" target="_blank" rel="noopener" class="btn-cream-sm" data-i18n="nav_cv">CV İndir</a>
+      </div>
+    </div>
+  </header>
 
-  <main class="experience" id="experience">
-    <div class="scene-wrap">
-      <section class="scene" id="scene" aria-label="Mehmet Akif Duran's interactive studio">
-        <img class="scene__art" src="assets/studio-room-v4.png" alt="A warm illustrated developer studio with a framed Türkiye panorama, a bass guitar, a basketball, a desk, books, and plants">
-        <div class="scene__night" aria-hidden="true"></div>
-        <div class="window-night" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span></span></div>
-        <div class="scene__sun" aria-hidden="true"></div>
-        <div class="dust" id="dust" aria-hidden="true"></div>
+  <section class="hero-section">
+    <div class="container hero-content">
+      <div class="hero-badge" data-i18n="hero_badge">Ankara, Türkiye · Bilgisayar Mühendisliği '27</div>
+      <h1 class="hero-title" data-i18n="hero_title">
+        Ölçeklenebilir backend ve <span class="serif-italic">akıllı sistemler</span> geliştiriyorum
+      </h1>
+      <p class="hero-subtitle" data-i18n="hero_subtitle">
+        Python, FastAPI ve PostgreSQL odağında yüksek erişilebilirlikli API mimarileri, optimizasyon motorları ve veri odaklı uygulamalar tasarlıyorum.
+      </p>
+      <div class="hero-cta">
+        <a href="#systems" class="btn-primary-cobalt" data-i18n="cta_explore">Projeleri İncele</a>
+        <a id="cvDownloadHero" href="assets/Mehmet_Akif_Duran_CV.pdf" target="_blank" rel="noopener" class="btn-secondary-cream" data-i18n="cta_cv">Özgeçmiş (PDF)</a>
+      </div>
+    </div>
+    <div class="vortex-wrapper">
+      <canvas id="vortexCanvas" aria-hidden="true"></canvas>
+      <div class="vortex-fade"></div>
+    </div>
+  </section>
 
-        <div class="portrait-insert" aria-hidden="true"><img src="assets/portrait.png" alt=""></div>
-        <div class="diploma-insert" aria-hidden="true"><strong>BAŞKENT</strong><span>Computer Engineering</span><small>2027</small></div>
-        <div class="screen-insert" aria-hidden="true">
-          <span class="screen-insert__top"><i></i><i></i><i></i></span>
-          <p><b>mehmet@portfolio</b>:~$ <span class="typed">building useful systems</span><em>_</em></p>
-          <div class="code-lines"><i></i><i></i><i></i><i></i></div>
+  <section id="stack" class="tech-strip-section">
+    <div class="container">
+      <p class="strip-label" data-i18n="stack_label">Çekirdek Mühendislik Yığını</p>
+      <div class="tech-strip">
+        <div class="tech-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <span>Python</span>
         </div>
-        <div class="lamp-off-mask" aria-hidden="true"></div>
-        <div class="lamp-glow" aria-hidden="true"></div>
-        <button class="hotspot lamp-switch" type="button" aria-label="Click the desk lamp to turn it on" aria-pressed="false"><span class="hotspot__ring"></span><span class="hotspot__label"><b>Desk lamp</b><small>Turn the light on</small></span></button>
-
-        <button class="hotspot hotspot--about open-panel" type="button" data-panel="about" aria-label="About Mehmet"><span class="hotspot__ring"></span><span class="hotspot__label"><b>About me</b><small>The portrait</small></span></button>
-        <button class="hotspot hotspot--education open-panel" type="button" data-panel="education" aria-label="Education"><span class="hotspot__ring"></span><span class="hotspot__label"><b>Education</b><small>The diploma</small></span></button>
-        <button class="hotspot hotspot--projects open-panel" type="button" data-panel="projects" aria-label="Projects and work"><span class="hotspot__ring"></span><span class="hotspot__label"><b>Projects & work</b><small>The monitor</small></span></button>
-        <button class="hotspot hotspot--skills open-panel" type="button" data-panel="skills" aria-label="Technical skills"><span class="hotspot__ring"></span><span class="hotspot__label"><b>My toolbox</b><small>The bookshelf</small></span></button>
-        <button class="hotspot hotspot--experience open-panel" type="button" data-panel="experience" aria-label="Experience and leadership"><span class="hotspot__ring"></span><span class="hotspot__label"><b>Experience</b><small>The camera & globe</small></span></button>
-        <button class="hotspot hotspot--contact open-panel" type="button" data-panel="contact" aria-label="Contact Mehmet"><span class="hotspot__ring"></span><span class="hotspot__label"><b>Say hello</b><small>The envelope</small></span></button>
-        <div class="hotspot hotspot--location" tabindex="0" role="note" aria-label="Ankara, Turkey — Where I live"><span class="hotspot__ring"></span><span class="hotspot__label"><b>Ankara, Turkey</b><small>Where I live</small></span></div>
-        <button class="hotspot hotspot--bass open-panel" type="button" data-panel="hobbies" aria-label="Bass guitar hobby"><span class="hotspot__ring"></span><span class="hotspot__label"><b>Bass guitar</b><small>Three years in a rock band</small></span></button>
-        <button class="hotspot hotspot--basketball open-panel" type="button" data-panel="hobbies" aria-label="Basketball hobby"><span class="hotspot__ring"></span><span class="hotspot__label"><b>Basketball</b><small>Off the clock</small></span></button>
-        <a class="hotspot hotspot--cv" href="assets/Mehmet_Akif_Duran_CV_EN.pdf" download aria-label="Download Mehmet Akif Duran's CV"><span class="hotspot__ring"></span><span class="hotspot__label"><b>Download CV</b><small>The backpack</small></span></a>
-
-        <div class="scene__brand"><strong>Mehmet Akif Duran</strong><span>Computer engineer · backend developer · Ankara, Turkey</span></div>
-        <p class="scene__hint"><i></i> Move around. Click the glowing objects.</p>
-      </section>
+        <div class="tech-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>FastAPI</span>
+        </div>
+        <div class="tech-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <span>PostgreSQL</span>
+        </div>
+        <div class="tech-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Docker</span>
+        </div>
+        <div class="tech-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <span>Linux</span>
+        </div>
+        <div class="tech-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+          <span>Git</span>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="scene__controls">
-      <button class="sound-toggle" type="button" aria-label="Turn room sounds on" aria-pressed="false">♪</button>
-      <button class="light-toggle" type="button" aria-label="Turn the desk lamp on and change to night" aria-pressed="false" title="Light is off · click to turn it on"><span class="light-toggle__bulb" aria-hidden="true"></span></button>
+  <section id="systems" class="hub-section">
+    <div class="container">
+      <div class="hub-layout">
+        <div class="node-column left-nodes">
+          <button class="node-pill active" data-project="goldish" type="button">
+            <span class="node-dot"></span>
+            <span class="node-text">Goldish · 2026</span>
+          </button>
+          <button class="node-pill" data-project="optisched" type="button">
+            <span class="node-dot"></span>
+            <span class="node-text" data-i18n="node_optisched">Ders Planlama Sistemi · 2025</span>
+          </button>
+          <button class="node-pill" data-project="medassist" type="button">
+            <span class="node-dot"></span>
+            <span class="node-text">MedAssist · 2025</span>
+          </button>
+        </div>
+
+        <div class="center-card" id="projectCard">
+          <div class="card-header">
+            <div class="card-identity">
+              <div class="card-avatar">M</div>
+              <div>
+                <h2 class="card-title" id="cardTitle">Goldish</h2>
+                <p class="card-meta" id="cardMeta">2026 – Devam Ediyor · Finansal Veri &amp; Analiz Platformu</p>
+              </div>
+            </div>
+            <span class="card-status" id="cardStatus">Aktif Geliştirme</span>
+          </div>
+
+          <div class="card-body">
+            <div class="media-stage" id="mediaStage">
+              <img id="stageImage" src="stoxly-main.png" alt="Proje önizlemesi" />
+              <div class="arch-preview hidden" id="archPreview">
+                <div class="arch-top">
+                  <span class="arch-dot"></span><span class="arch-dot"></span><span class="arch-dot"></span>
+                  <span class="arch-path" id="archPath">api/v1/architecture</span>
+                </div>
+                <pre class="arch-code" id="archCode"></pre>
+              </div>
+              <div class="gallery-controls" id="galleryControls">
+                <button type="button" id="prevImg" aria-label="Önceki görsel">‹</button>
+                <span id="imgCounter">1 / 2</span>
+                <button type="button" id="nextImg" aria-label="Sonraki görsel">›</button>
+              </div>
+            </div>
+
+            <p class="card-desc" id="cardDesc">
+              Gerçek zamanlı piyasa verilerini işleyen, fiyat hareketlerini ve portföy metriklerini düşük gecikmeli API katmanıyla sunan finansal takip platformu.
+            </p>
+            <div class="card-tags" id="cardTags"></div>
+            <div class="card-footer">
+              <div class="card-note" id="cardNote">Düğümlere tıklayarak projeler arasında geçiş yapın</div>
+              <a id="cardLink" href="https://github.com/mehmetakifdurann" target="_blank" rel="noopener" class="card-action-btn" aria-label="Projeyi incele">
+                <span id="cardLinkText">GitHub</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="node-column right-nodes">
+          <button class="node-pill" data-project="tuskorteks" type="button">
+            <span class="node-dot"></span>
+            <span class="node-text">TusKorteks · 2026</span>
+          </button>
+          <button class="node-pill" data-project="parking" type="button">
+            <span class="node-dot"></span>
+            <span class="node-text">Parking Space Detector · 2026</span>
+          </button>
+          <button class="node-pill" data-project="filebridge" type="button">
+            <span class="node-dot"></span>
+            <span class="node-text">File Bridge · 2024</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="editorial-divider">
+        <div class="spark-icon" aria-hidden="true">✦</div>
+        <h2 class="editorial-heading" data-i18n="editorial_title">
+          Güvenilir mimariyle <span class="serif-italic">daha akıllı</span> yazılım çözümleri
+        </h2>
+        <p class="editorial-sub" data-i18n="editorial_sub">
+          Kısıt tabanlı zamanlama algoritmalarından bilgisayarla görü tabanlı tespit servislerine kadar uçtan uca mühendislik deneyimi.
+        </p>
+      </div>
     </div>
+  </section>
 
-    <nav class="mobile-dock" aria-label="Portfolio sections">
-      <button class="open-panel" type="button" data-panel="about">About</button>
-      <button class="open-panel" type="button" data-panel="projects">Projects</button>
-      <button class="open-panel" type="button" data-panel="experience">Experience</button>
-      <button class="open-panel" type="button" data-panel="skills">Skills</button>
-      <button class="open-panel" type="button" data-panel="hobbies">Hobbies</button>
-      <button class="open-panel" type="button" data-panel="contact">Contact</button>
-    </nav>
-  </main>
+  <section id="background" class="details-section">
+    <div class="container details-grid">
+      <div class="editorial-block">
+        <span class="block-kicker" data-i18n="edu_kicker">Eğitim &amp; Topluluk Liderliği</span>
+        <div class="timeline-list">
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <h3>Başkent Üniversitesi</h3>
+              <span class="timeline-date">2022 – 2027</span>
+            </div>
+            <p class="timeline-role" data-i18n="edu_degree">Bilgisayar Mühendisliği (Lisans) · Ankara</p>
+            <p class="timeline-desc" data-i18n="edu_desc">Bitirme Projesi: Fakülte genelinde ders, derslik ve rezervasyon optimizasyon sistemi.</p>
+          </div>
+          <hr class="editorial-hr" />
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <h3>Bilgi Blockchain</h3>
+              <span class="timeline-date">2023 – 2025</span>
+            </div>
+            <p class="timeline-role" data-i18n="club_role">Organizasyon Komitesi Başkanı &amp; Üyesi</p>
+            <p class="timeline-desc" data-i18n="club_desc">Teknik zirveler, geliştirici atölyeleri ve üniversite-sektör etkinliklerinin planlanması ve ekip koordinasyonu.</p>
+          </div>
+          <hr class="editorial-hr" />
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <h3 data-i18n="early_projects_title">Erken Dönem Mühendislik Projeleri</h3>
+              <span class="timeline-date">2023</span>
+            </div>
+            <p class="timeline-desc" data-i18n="early_projects_desc">EKG Sinyal Analizi &amp; Aritmi Tespiti ve Gömülü Sensör Tabanlı Akıllı Atık Kutusu sistemleri.</p>
+          </div>
+        </div>
+      </div>
 
-  <div class="panel" id="content-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" aria-hidden="true">
-    <button class="panel__backdrop" type="button" data-close-panel aria-label="Close panel"></button>
-    <article class="panel__card">
-      <div class="panel__handle" aria-hidden="true"></div>
-      <button class="panel__close" type="button" data-close-panel aria-label="Close panel">×</button>
-      <div id="panel-content"></div>
-    </article>
-  </div>
+      <div class="editorial-block">
+        <span class="block-kicker" data-i18n="cert_kicker">Doğrulanmış Sertifikalar &amp; Alanlar</span>
+        <div class="cert-list">
+          <div class="cert-card">
+            <div>
+              <strong>Problem Solving (Intermediate)</strong>
+              <span>HackerRank · Veri Yapıları &amp; Algoritmalar</span>
+            </div>
+            <span class="cert-badge">2026</span>
+          </div>
+          <div class="cert-card">
+            <div>
+              <strong>REST API (Intermediate)</strong>
+              <span>HackerRank · HTTP, Sayfalama &amp; API Tasarımı</span>
+            </div>
+            <span class="cert-badge">2026</span>
+          </div>
+          <div class="cert-card">
+            <div>
+              <strong>SQL (Intermediate)</strong>
+              <span>HackerRank · İlişkisel Sorgular &amp; Optimizasyon</span>
+            </div>
+            <span class="cert-badge">2026</span>
+          </div>
+        </div>
+        <hr class="editorial-hr" />
+        <div class="skills-summary">
+          <p class="skills-label" data-i18n="domains_label">Odak Alanları</p>
+          <div class="pill-cloud">
+            <span>Backend Architecture</span>
+            <span>RESTful APIs</span>
+            <span>Relational Database Design</span>
+            <span>Constraint Optimization</span>
+            <span>Computer Vision</span>
+            <span>Containerization</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <noscript><p class="noscript">JavaScript is needed to explore this interactive portfolio.</p></noscript>
-  <script src="script.js?v=20260908-3"></script>
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div>
+          <h2 class="footer-title" data-i18n="footer_title">Birlikte üretelim.</h2>
+          <p class="footer-sub" data-i18n="footer_sub">Backend geliştirme fırsatları, teknik projeler ve iş birlikleri için doğrudan ulaşabilirsiniz.</p>
+        </div>
+        <div class="footer-actions">
+          <button id="copyEmailBtn" type="button" class="btn-cream-lg">
+            <span>mehmetakifdurann@gmail.com</span>
+            <span class="copy-tag" id="copyFeedback" data-i18n="copy_btn">Kopyala</span>
+          </button>
+        </div>
+      </div>
+      <hr class="footer-hr" />
+      <div class="footer-bottom">
+        <span>© 2026 Mehmet Akif Duran · mehmetakifduran.tech</span>
+        <div class="social-links">
+          <a href="https://github.com/mehmetakifdurann" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/mehmetakifdurann" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:mehmetakifdurann@gmail.com">E-posta</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
