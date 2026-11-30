@@ -168,7 +168,7 @@ document.getElementById("copyEmailBtn").addEventListener("click", async () => {
   }
 });
 
-/* COBALT & CREAM STIPPLE VORTEX WITH REFINED SILHOUETTE */
+/* ORGANIC STIPPLED VORTEX (DENSE FOAM & SAND TEXTURE) */
 (function initVortex() {
   const canvas = document.getElementById("vortexCanvas");
   if (!canvas) return;
@@ -177,9 +177,61 @@ document.getElementById("copyEmailBtn").addEventListener("click", async () => {
   let width = 0;
   let height = 0;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let particles = [];
   let mouseX = 0;
   let targetMouseX = 0;
-  let phase = 0;
+  let time = 0;
+
+  function seededRandom(seed) {
+    const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
+    return x - Math.floor(x);
+  }
+
+  function buildParticles() {
+    particles = [];
+    const total = Math.min(9500, Math.max(5200, Math.floor(width * 6.5)));
+
+    for (let i = 0; i < total; i++) {
+      const u = seededRandom(i * 1.13);
+      const v = seededRandom(i * 2.71);
+      const w = seededRandom(i * 4.19);
+      const z = seededRandom(i * 6.07);
+
+      // Radial distribution biased toward outer textured bands
+      const radiusNorm = Math.pow(u, 0.72);
+      const angle = v * Math.PI * 2;
+
+      // Spiral wave crest equation (creates thick organic blue ridges & cream troughs)
+      const spiralPhase = radiusNorm * 28.0 - angle * 1.0 + Math.sin(angle * 3.0 + radiusNorm * 8.0) * 0.85;
+      const waveCrest = Math.sin(spiralPhase);
+
+      // Keep particles mostly on the blue wave crests and foam edges
+      if (waveCrest < -0.25 && w > 0.22) continue;
+
+      const bandThickness = (w - 0.5) * (0.048 + radiusNorm * 0.055);
+      const rFinal = Math.max(0.035, radiusNorm + bandThickness);
+
+      let colorType = "cobalt";
+      if (waveCrest > 0.68 && z > 0.55) {
+        colorType = "foam"; // Crisp white/light-blue stipple highlights on wave peaks
+      } else if (waveCrest > 0.25) {
+        colorType = "cobalt_deep";
+      } else {
+        colorType = "cobalt_mid";
+      }
+
+      particles.push({
+        rNorm: rFinal,
+        angle: angle,
+        speed: (0.0014 + (1 - rFinal) * 0.0022) * (i % 7 === 0 ? -0.4 : 1),
+        size: 1.0 + z * (1.3 + rFinal * 1.5),
+        alpha: 0.45 + w * 0.52,
+        colorType: colorType,
+        jitterX: (seededRandom(i * 8.3) - 0.5) * 6,
+        jitterY: (seededRandom(i * 9.7) - 0.5) * 2.5
+      });
+    }
+  }
 
   function resize() {
     const rect = canvas.parentElement.getBoundingClientRect();
@@ -188,64 +240,76 @@ document.getElementById("copyEmailBtn").addEventListener("click", async () => {
     canvas.width = width * dpr;
     canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildParticles();
   }
 
   window.addEventListener("resize", resize);
   window.addEventListener("mousemove", (e) => {
-    targetMouseX = (e.clientX / window.innerWidth - 0.5) * 24;
+    targetMouseX = (e.clientX / window.innerWidth - 0.5) * 22;
   });
 
   function drawSilhouette(x, feetY) {
     ctx.save();
     ctx.translate(x, feetY);
 
-    const shadowGrad = ctx.createLinearGradient(0, 0, 34, 4);
-    shadowGrad.addColorStop(0, "rgba(6, 53, 166, 0.55)");
+    // Clear cream aura directly beneath feet so figure stands cleanly
+    const clearGrad = ctx.createRadialGradient(0, -4, 2, 0, -4, 26);
+    clearGrad.addColorStop(0, "rgba(243, 230, 211, 0.95)");
+    clearGrad.addColorStop(1, "rgba(243, 230, 211, 0)");
+    ctx.fillStyle = clearGrad;
+    ctx.beginPath();
+    ctx.ellipse(0, -3, 26, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Directional cobalt shadow cast to the right
+    const shadowGrad = ctx.createLinearGradient(0, 0, 38, 5);
+    shadowGrad.addColorStop(0, "rgba(6, 53, 166, 0.72)");
     shadowGrad.addColorStop(1, "rgba(6, 53, 166, 0)");
     ctx.fillStyle = shadowGrad;
     ctx.beginPath();
-    ctx.ellipse(15, 0.5, 17, 2.2, 0.06, 0, Math.PI * 2);
+    ctx.ellipse(17, 0.6, 19, 2.4, 0.05, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = "#091122";
+    ctx.fillStyle = "#081020";
 
+    // Legs
     ctx.beginPath();
-    ctx.moveTo(-4.2, -18);
-    ctx.lineTo(-1.0, -18);
-    ctx.lineTo(-1.3, 0);
-    ctx.lineTo(-3.9, 0);
+    ctx.moveTo(-3.8, -17);
+    ctx.lineTo(-0.9, -17);
+    ctx.lineTo(-1.2, 0);
+    ctx.lineTo(-3.5, 0);
     ctx.closePath();
     ctx.fill();
 
     ctx.beginPath();
-    ctx.moveTo(1.0, -18);
-    ctx.lineTo(4.2, -18);
-    ctx.lineTo(3.9, 0);
-    ctx.lineTo(1.3, 0);
+    ctx.moveTo(0.9, -17);
+    ctx.lineTo(3.8, -17);
+    ctx.lineTo(3.5, 0);
+    ctx.lineTo(1.2, 0);
     ctx.closePath();
     ctx.fill();
 
+    // Long coat / torso
     ctx.beginPath();
-    ctx.moveTo(-5.8, -35);
-    ctx.quadraticCurveTo(0, -37.2, 5.8, -35);
-    ctx.lineTo(6.6, -22);
-    ctx.lineTo(4.6, -16);
-    ctx.lineTo(-4.6, -16);
-    ctx.lineTo(-6.6, -22);
+    ctx.moveTo(-5.4, -33);
+    ctx.quadraticCurveTo(0, -35.2, 5.4, -33);
+    ctx.lineTo(6.1, -15);
+    ctx.lineTo(-6.1, -15);
     ctx.closePath();
     ctx.fill();
 
+    // Arms
     ctx.beginPath();
-    ctx.roundRect(-7.2, -34.2, 2.1, 14.5, 1.1);
+    ctx.roundRect(-6.8, -32.2, 2.0, 14, 1);
     ctx.fill();
     ctx.beginPath();
-    ctx.roundRect(5.1, -34.2, 2.1, 14.5, 1.1);
+    ctx.roundRect(4.8, -32.2, 2.0, 14, 1);
     ctx.fill();
 
-    ctx.fillRect(-1.5, -38.2, 3, 2.8);
-
+    // Neck & Head
+    ctx.fillRect(-1.4, -36.2, 2.8, 2.6);
     ctx.beginPath();
-    ctx.ellipse(0, -41.5, 3.1, 3.7, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, -39.4, 2.9, 3.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
@@ -253,48 +317,53 @@ document.getElementById("copyEmailBtn").addEventListener("click", async () => {
 
   function draw() {
     mouseX += (targetMouseX - mouseX) * 0.05;
-    phase += 0.007;
+    time += 1;
 
     ctx.clearRect(0, 0, width, height);
 
     const cx = width * 0.5 + mouseX;
-    const horizonY = height * 0.22;
+    const horizonApexY = height * 0.21;
 
+    // Curved cream ground dome
     ctx.beginPath();
-    ctx.ellipse(cx, height * 1.18, width * 0.88, height * 0.96, 0, Math.PI, 0, false);
+    ctx.ellipse(cx, height * 1.18, width * 0.9, height * 0.97, 0, Math.PI, 0, false);
     ctx.lineTo(width, height);
     ctx.lineTo(0, height);
     ctx.closePath();
     ctx.fillStyle = "#F3E6D3";
     ctx.fill();
 
-    const centerY = height * 0.55;
-    const rings = 16;
+    // Soft grainy edge along the horizon curve
+    const centerY = height * 0.54;
+    const maxRx = width * 0.78;
+    const maxRy = height * 0.36;
 
-    for (let r = 1; r <= rings; r++) {
-      const progress = r / rings;
-      const rx = width * (0.055 + progress * 0.68);
-      const ry = height * (0.022 + progress * 0.34);
-      const dotCount = Math.floor(48 + progress * 280);
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const a = p.angle + time * p.speed;
+      const rx = p.rNorm * maxRx;
+      const ry = p.rNorm * maxRy;
 
-      for (let i = 0; i < dotCount; i++) {
-        const baseAngle = (i / dotCount) * Math.PI * 2 + phase * (r % 2 === 0 ? 1 : -0.75);
-        const jitter = Math.sin(i * 12.9898 + r * 78.233) * 0.5;
-        const radialOffset = jitter * (3.5 + progress * 13);
+      const x = cx + Math.cos(a) * rx + p.jitterX;
+      const y = centerY + Math.sin(a) * ry + p.jitterY;
 
-        const x = cx + Math.cos(baseAngle) * (rx + radialOffset);
-        const y = centerY + Math.sin(baseAngle) * (ry + radialOffset * 0.36);
+      // Clip cleanly inside the cream ground curve
+      const dxNorm = (x - cx) / (width * 0.9);
+      const domeTopY = height * 1.18 - Math.sqrt(Math.max(0, 1 - dxNorm * dxNorm)) * (height * 0.97);
+      if (y < domeTopY + 3 || y < horizonApexY + 2) continue;
 
-        if (y < horizonY + 8) continue;
-
-        const size = 1.05 + Math.abs(jitter) * (1.15 + progress * 1.35);
-        ctx.fillStyle = r % 3 === 0 ? "rgba(6, 53, 166, 0.52)" : "rgba(6, 53, 166, 0.88)";
-        ctx.fillRect(x, y, size, size);
+      if (p.colorType === "foam") {
+        ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha * 0.85})`;
+      } else if (p.colorType === "cobalt_deep") {
+        ctx.fillStyle = `rgba(6, 53, 166, ${Math.min(1, p.alpha + 0.18)})`;
+      } else {
+        ctx.fillStyle = `rgba(24, 75, 201, ${p.alpha * 0.78})`;
       }
+
+      ctx.fillRect(x, y, p.size, p.size);
     }
 
-    drawSilhouette(cx, centerY + 3);
-
+    drawSilhouette(cx, centerY + 2);
     requestAnimationFrame(draw);
   }
 
