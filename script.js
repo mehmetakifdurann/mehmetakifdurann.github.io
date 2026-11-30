@@ -1,93 +1,126 @@
 const PROJECTS = {
-  goldish: {
-    title: "Goldish",
-    meta: "2026 – Ongoing · Financial Data & Portfolio Analytics",
-    status: "Active",
-    specPath: "goldish/system-overview.md",
-    specs: [
-      { key: "Domain", val: "Real-time precious metals & market asset analytics" },
-      { key: "Backend", val: "Asynchronous REST APIs & historical price aggregation" },
-      { key: "Data Layer", val: "PostgreSQL time-series indexing & containerized services" }
-    ],
-    desc: "Financial tracking and market analytics platform delivering real-time asset valuation, historical trend metrics, and low-latency portfolio endpoints.",
-    tags: ["Python", "FastAPI", "PostgreSQL", "Docker"],
-    link: "https://github.com/mehmetakifdurann",
-    linkText: "GitHub"
-  },
-  optisched: {
-    title: "Course & Room Scheduling System",
-    meta: "2025 – Ongoing · Başkent University Graduation Project",
-    status: "Capstone",
-    specPath: "optisched/system-overview.md",
-    specs: [
-      { key: "Scope", val: "Faculty-wide course timetabling & classroom reservation" },
-      { key: "Engine", val: "Constraint solver for instructor availability & room capacity" },
-      { key: "Backend", val: "FastAPI scheduling endpoints backed by PostgreSQL" }
-    ],
-    desc: "Automated scheduling and room reservation platform built as a B.Sc. graduation project to eliminate timetable conflicts across the engineering faculty.",
-    tags: ["Python", "FastAPI", "PostgreSQL", "Constraint Optimization"],
-    link: "https://github.com/mehmetakifdurann",
-    linkText: "GitHub"
-  },
-  medassist: {
-    title: "MedAssist",
-    meta: "2025 · Medication Tracking & Reminder Backend Service",
-    status: "Completed",
-    specPath: "medassist/system-overview.md",
-    specs: [
-      { key: "Scope", val: "Prescription schedules, dosage intervals & refill alerts" },
-      { key: "Architecture", val: "RESTful API service with scheduled notification triggers" },
-      { key: "Storage", val: "Normalized PostgreSQL schema for patient medication logs" }
-    ],
-    desc: "Healthcare assistant backend managing recurring prescription schedules, dosage timing rules, and automated inventory alerts with clean API contracts.",
-    tags: ["Python", "FastAPI", "PostgreSQL", "REST API"],
-    link: "https://github.com/mehmetakifdurann",
-    linkText: "GitHub"
-  },
   tuskorteks: {
     title: "TusKorteks",
-    meta: "2026 – Ongoing · Medical Exam Study & Analytics Platform",
-    status: "Active",
-    specPath: "tuskorteks/system-overview.md",
+    meta: "2026 – Present · Medical Exam & Study Companion (iOS/Android)",
+    status: "2026 – Present",
+    specPath: "tuskorteks/overview.md",
     specs: [
-      { key: "Scope", val: "TUS exam performance analytics & spaced-repetition planner" },
-      { key: "Engine", val: "Topic mastery scoring & adaptive review priority calculation" },
-      { key: "Stack", val: "FastAPI microservice architecture with PostgreSQL & Docker" }
+      { key: "Features", val: "Committee/TUS progress tracking, practice questions, 2,000-term medical Latin dictionary & regional leaderboards across 127 medical faculties" },
+      { key: "Security", val: "Row-Level Security (RLS) policies, automated database schema assertions & Dockerized API security tests (forged tokens, injection, quotas)" },
+      { key: "Stack", val: "React Native, Supabase (PostgreSQL/PLpgSQL), Docker, GitHub Actions CI" }
     ],
-    desc: "Comprehensive study tracking and analytics platform helping medical residency candidates monitor exam metrics, weak subjects, and optimal review intervals.",
-    tags: ["Python", "FastAPI", "PostgreSQL", "Docker"],
-    link: "https://github.com/mehmetakifdurann",
-    linkText: "GitHub"
+    desc: "Cross-platform mobile study companion engineered for medical residency candidates with strict row-level data isolation and automated CI security verification.",
+    tags: ["React Native", "Supabase", "PostgreSQL / PLpgSQL", "Docker", "GitHub Actions"],
+    link: "https://github.com/mehmetakifdurann"
+  },
+  goldish: {
+    title: "Goldish",
+    meta: "2026 – Present · Real-Time Spot Paper Trading Engine",
+    status: "2026 – Present",
+    specPath: "goldish/overview.md",
+    specs: [
+      { key: "Streaming", val: "Continuous PAXG/USDT paper trading engine on Binance Spot streaming hourly candles & order-book quotes over WebSocket with REST gap backfilling" },
+      { key: "Strategies", val: "Daily/4H trend strategies (EMA, Donchian, Keltner) with ATR stops, risk caps, daily loss locks & SQLite state persistence" },
+      { key: "Ops", val: "Containerized Docker Compose deployment with real-time Telegram/webhook reporting" }
+    ],
+    desc: "Algorithmic spot paper trading engine combining resilient WebSocket market ingestion, risk-managed trend strategies, and automated trade telemetry.",
+    tags: ["Python", "WebSocket", "SQLite", "Docker Compose", "Telegram API"],
+    link: "https://github.com/mehmetakifdurann"
+  },
+  optisched: {
+    title: "Course Scheduling & Classroom Reservation",
+    meta: "2025 – Present · Başkent University Graduation Project",
+    status: "Capstone",
+    specPath: "optisched/overview.md",
+    specs: [
+      { key: "Algorithms", val: "Modeled as a Constraint Satisfaction Problem (CSP) using backtracking, forward checking & graph-coloring heuristics" },
+      { key: "Refinement", val: "Local-search gap reduction combined with transactional conflict checks for live room reservations" },
+      { key: "Domain", val: "Automated university course timetabling and web-based classroom booking for Başkent University" }
+    ],
+    desc: "Automated academic timetabling and web-based classroom reservation system built as a B.Sc. graduation project to resolve multi-dimensional scheduling constraints.",
+    tags: ["Python", "CSP Algorithms", "PostgreSQL", "FastAPI"],
+    link: "https://github.com/mehmetakifdurann"
   },
   parking: {
     title: "Parking Space Detector",
-    meta: "2026 · Computer Vision Parking Occupancy Service",
+    meta: "2026 · Overhead Computer Vision Tool",
     status: "2026",
-    specPath: "parking-space-app/system-overview.md",
+    specPath: "parking-space-app/overview.md",
     specs: [
-      { key: "Scope", val: "Real-time parking slot occupancy detection from camera feeds" },
-      { key: "Pipeline", val: "Frame inference service exposing live lot availability via REST" },
-      { key: "Deployment", val: "Containerized Python inference worker & API gateway" }
+      { key: "Pipeline", val: "Classical computer vision in Python using top-hat morphological filtering, Hough line detection & Theil–Sen robust regression (no GPUs or training datasets)" },
+      { key: "Interfaces", val: "Both a CLI batch processor and a standard-library web interface" },
+      { key: "Validation", val: "Validated across 300 synthetic parking lots (4,121 spaces) under rotated and low-light conditions" }
     ],
-    desc: "Computer vision occupancy service that processes parking lot video feeds and serves real-time free/occupied slot counts over lightweight HTTP endpoints.",
-    tags: ["Python", "Computer Vision", "FastAPI", "Docker"],
-    link: "https://github.com/mehmetakifdurann",
-    linkText: "GitHub"
+    desc: "Lightweight geometric computer vision pipeline that detects and classifies overhead parking spaces reliably without deep-learning hardware dependencies.",
+    tags: ["Python", "OpenCV", "Morphological Filtering", "Theil–Sen Regression"],
+    link: "https://github.com/mehmetakifdurann"
+  },
+  har: {
+    title: "Human Activity Recognition (BIL477)",
+    meta: "2026 · Ambient Smart-Home Sensor Research",
+    status: "2026",
+    specPath: "bil477-har/overview.md",
+    specs: [
+      { key: "Dataset", val: "Processed 1.59M+ sequential smart-home sensor records (37 activity classes) from UCI CASAS using chronological 80/20 splitting to prevent temporal data leakage" },
+      { key: "Models", val: "Benchmarked Decision Tree, Random Forest, and HistGradientBoosting classifiers" },
+      { key: "Analysis", val: "Identified key time-of-day and room-transition predictors via feature importance and confusion matrix evaluation" }
+    ],
+    desc: "Temporal machine learning benchmark on large-scale ambient smart-home sensor streams, evaluating tree-based ensembles under strict leak-free chronological splits.",
+    tags: ["Python", "Pandas", "NumPy", "Scikit-learn", "Machine Learning"],
+    link: "https://github.com/mehmetakifdurann"
+  },
+  medassist: {
+    title: "MedAssist (İlaç Asistanım)",
+    meta: "2025 · Medication & Caregiver Management App",
+    status: "2025",
+    specPath: "medassist/overview.md",
+    specs: [
+      { key: "Workflows", val: "Cross-platform mobile app with separate Patient and Caregiver workflows, OAuth authentication & adherence history tracking" },
+      { key: "Notifications", val: "Daily/weekly medication scheduling and reliable push notifications via Firebase Cloud Messaging (FCM) & Apple Push Notification Service (APNs)" },
+      { key: "Queue", val: "Redis background job queue powering scheduled reminder dispatch" }
+    ],
+    desc: "Cross-platform medication adherence and caregiver coordination app backed by Node.js, Redis background queues, and multi-platform push delivery.",
+    tags: ["React Native", "Node.js", "Redis", "FCM / APNs", "OAuth"],
+    link: "https://github.com/mehmetakifdurann"
   },
   filebridge: {
     title: "File Bridge",
-    meta: "2024 · Networked File Transfer & Pool Management System",
-    status: "Completed",
-    specPath: "filebridge/system-overview.md",
+    meta: "2024 · Secure File Transfer Client",
+    status: "2024",
+    specPath: "filebridge/overview.md",
     specs: [
-      { key: "Scope", val: "Cross-device file sharing & centralized storage pool" },
-      { key: "Features", val: "Expiring share links, directory pooling & access control" },
-      { key: "Environment", val: "Python service running natively on Linux network hosts" }
+      { key: "Transfer", val: "Multithreaded secure file transfer client supporting resumable transfers across interrupted sessions" },
+      { key: "Security", val: "Host-key authentication and end-to-end checksum integrity verification" }
     ],
-    desc: "Lightweight file transfer and shared pool system built for fast cross-device delivery, temporary link generation, and structured file management.",
-    tags: ["Python", "Linux", "Networking", "Git"],
-    link: "https://github.com/mehmetakifdurann",
-    linkText: "GitHub"
+    desc: "Concurrent secure file transfer utility engineered for reliable delivery, host verification, and automated checksum validation.",
+    tags: ["Python", "Multithreading", "Cryptography", "Linux"],
+    link: "https://github.com/mehmetakifdurann"
+  },
+  ecg: {
+    title: "ECG Signal Analysis & Arrhythmia Detection",
+    meta: "2023 · Biomedical Signal Processing Pipeline",
+    status: "2023",
+    specPath: "ecg-analysis/overview.md",
+    specs: [
+      { key: "Pipeline", val: "C++/MATLAB signal-processing pipeline for noise filtering and Pan-Tompkins QRS complex detection" },
+      { key: "Features", val: "Derived RR-interval and heart-rate variability (HRV) features validated against annotated ECG datasets" }
+    ],
+    desc: "Biomedical signal processing pipeline implementing Pan-Tompkins QRS detection and HRV feature extraction for cardiac rhythm analysis.",
+    tags: ["C++", "MATLAB", "Signal Processing", "Pan-Tompkins"],
+    link: "https://github.com/mehmetakifdurann"
+  },
+  smartbin: {
+    title: "Smart Trash Bin & Mobile Application",
+    meta: "2023 · Embedded IoT & Companion App",
+    status: "2023",
+    specPath: "smart-trash-bin/overview.md",
+    specs: [
+      { key: "Hardware", val: "Arduino-based touchless smart bin using ultrasonic distance sensors and servo-actuated lids" },
+      { key: "Mobile", val: "Companion mobile application displaying real-time fill levels and recycling metrics" }
+    ],
+    desc: "Embedded IoT waste management prototype pairing ultrasonic fill-level telemetry and automated lid actuation with a live mobile dashboard.",
+    tags: ["Arduino", "C++", "Ultrasonic Sensors", "Mobile App"],
+    link: "https://github.com/mehmetakifdurann"
   }
 };
 
@@ -105,7 +138,6 @@ function renderProject(key) {
   document.getElementById("specPath").textContent = p.specPath;
   document.getElementById("cardDesc").textContent = p.desc;
   document.getElementById("cardLink").href = p.link;
-  document.getElementById("cardLinkText").textContent = p.linkText;
 
   document.getElementById("specContent").innerHTML = p.specs
     .map(
@@ -167,7 +199,6 @@ document.getElementById("copyEmailBtn").addEventListener("click", async () => {
     ctx.save();
     ctx.translate(x, feetY);
 
-    // Subtle ground shadow cast to the right
     const shadowGrad = ctx.createLinearGradient(0, 0, 34, 4);
     shadowGrad.addColorStop(0, "rgba(6, 53, 166, 0.55)");
     shadowGrad.addColorStop(1, "rgba(6, 53, 166, 0)");
@@ -178,7 +209,6 @@ document.getElementById("copyEmailBtn").addEventListener("click", async () => {
 
     ctx.fillStyle = "#091122";
 
-    // Left & Right Legs (tapered trousers)
     ctx.beginPath();
     ctx.moveTo(-4.2, -18);
     ctx.lineTo(-1.0, -18);
@@ -195,7 +225,6 @@ document.getElementById("copyEmailBtn").addEventListener("click", async () => {
     ctx.closePath();
     ctx.fill();
 
-    // Torso & Coat (natural shoulders, tapered waist)
     ctx.beginPath();
     ctx.moveTo(-5.8, -35);
     ctx.quadraticCurveTo(0, -37.2, 5.8, -35);
@@ -206,7 +235,6 @@ document.getElementById("copyEmailBtn").addEventListener("click", async () => {
     ctx.closePath();
     ctx.fill();
 
-    // Arms at sides
     ctx.beginPath();
     ctx.roundRect(-7.2, -34.2, 2.1, 14.5, 1.1);
     ctx.fill();
@@ -214,10 +242,8 @@ document.getElementById("copyEmailBtn").addEventListener("click", async () => {
     ctx.roundRect(5.1, -34.2, 2.1, 14.5, 1.1);
     ctx.fill();
 
-    // Neck
     ctx.fillRect(-1.5, -38.2, 3, 2.8);
 
-    // Head
     ctx.beginPath();
     ctx.ellipse(0, -41.5, 3.1, 3.7, 0, 0, Math.PI * 2);
     ctx.fill();
@@ -234,7 +260,6 @@ document.getElementById("copyEmailBtn").addEventListener("click", async () => {
     const cx = width * 0.5 + mouseX;
     const horizonY = height * 0.22;
 
-    // Curved cream horizon ground
     ctx.beginPath();
     ctx.ellipse(cx, height * 1.18, width * 0.88, height * 0.96, 0, Math.PI, 0, false);
     ctx.lineTo(width, height);
@@ -246,7 +271,6 @@ document.getElementById("copyEmailBtn").addEventListener("click", async () => {
     const centerY = height * 0.55;
     const rings = 16;
 
-    // Stippled concentric cobalt ripples
     for (let r = 1; r <= rings; r++) {
       const progress = r / rings;
       const rx = width * (0.055 + progress * 0.68);
@@ -269,7 +293,6 @@ document.getElementById("copyEmailBtn").addEventListener("click", async () => {
       }
     }
 
-    // Crisp standing figure at center of ripples
     drawSilhouette(cx, centerY + 3);
 
     requestAnimationFrame(draw);
@@ -279,4 +302,4 @@ document.getElementById("copyEmailBtn").addEventListener("click", async () => {
   draw();
 })();
 
-renderProject("goldish");
+renderProject("tuskorteks");
