@@ -8,16 +8,8 @@
   <meta name="description" content="AeroScan X1 konsept drone’u 360° keşfedin. Üretim hattını izleyin, drone’u kendiniz monte edin ve WebXR ile inceleyin.">
   <meta property="og:image" content="https://mehmetakifduran.tech/vitrin-vr/preview.jpg">
   <link rel="icon" href="./mark.svg">
-  <script type="module" crossorigin src="./assets/index-ByD7yP8B.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CIrBUnz4.css">
-  <style>
-    #modes .intro{border-left:1px solid #ffffff1f;border-radius:0 25px 25px 0;margin-left:2px}
-    #modes .intro svg{color:var(--accent)}
-    @media (width<=735px), (height<=580px) and (orientation:landscape){#modes .intro span{display:none}#modes .intro svg{display:block}}
-    #videoDialog{width:min(960px,94vw);padding:14px}
-    #videoDialog video{display:block;width:100%;max-height:78vh;border-radius:14px;background:#000}
-    #videoDialog .ico{position:absolute;top:22px;right:22px;z-index:1;background:#11151bcc}
-  </style>
+  <script type="module" crossorigin src="./assets/index-Dxvss5yF.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bcxogjp3.css">
 </head>
 <body>
   <main id="viewer" data-mode="showroom" aria-label="AeroScan X1 üç boyutlu ürün vitrini">
@@ -37,7 +29,7 @@
       <button id="showroom" data-icon="cube" aria-pressed="true">3D Vitrin</button>
       <button id="factory" data-icon="factory" aria-pressed="false">Üretim hattı</button>
       <button id="manual" data-icon="tool" aria-pressed="false">Kendin monte et</button>
-      <button id="intro" class="intro" data-icon="play" aria-haspopup="dialog" aria-label="Tanıtımı izle" title="Tanıtımı izle"><span>Tanıtımı izle</span></button>
+      <button id="intro" class="intro" data-icon="play" aria-haspopup="dialog" aria-label="Tanıtımı izle" title="Tanıtımı izle"><img src="./tanitim-poster.jpg" width="80" height="45" alt=""><span>Tanıtımı izle</span><time datetime="PT54S">0:54</time></button>
     </div>
     <section id="assembly" hidden aria-label="Montaj">
       <div id="transport" class="panel" hidden>
@@ -52,15 +44,19 @@
         <div id="timeline" aria-label="İstasyon seçimi"></div>
       </div>
       <div id="workbench" hidden>
-        <button id="target" aria-label="Parçayı buraya yerleştir" hidden></button>
-        <div id="tray" class="panel">
-          <button id="piece" aria-pressed="false"><canvas width="280" height="172" aria-hidden="true"></canvas><span data-icon="drag"></span></button>
-          <div class="piece-label"><small id="step"></small><strong id="pieceName"></strong>
-          <p id="instruction" aria-live="polite"></p></div>
-          <div id="stats"><strong id="score"></strong><output id="clock"></output>
-          <button id="restart" data-icon="reset" aria-label="Montaja baştan başla" title="Montaja baştan başla"></button></div>
+        <section id="tray" class="panel" aria-label="Parça envanteri">
+          <div class="inventory-title">
+            <strong data-icon="inventory">Envanter</strong>
+            <span id="step"></span>
+          </div>
           <div id="track"><div id="completion"></div></div>
-        </div>
+          <div id="inventory" role="group" aria-label="Parçalar"></div>
+          <div class="status-row"><span id="score"></span><output id="clock"></output>
+            <button id="restart" data-icon="reset" aria-label="Montaja baştan başla" title="Montaja baştan başla"></button>
+          </div>
+        </section>
+        <div id="sockets" role="group" aria-label="Bağlantı noktaları"></div>
+        <div id="taskbar" role="status"><strong id="pieceName"></strong><span id="instruction"></span></div>
       </div>
       <div id="summary" class="panel" hidden>
         <div aria-live="polite"><small id="resultTitle"></small><strong id="result"></strong></div>
@@ -122,9 +118,18 @@
   <script>
     (() => {
       const d = document.getElementById('videoDialog'), v = document.getElementById('introVideo');
-      document.getElementById('intro').onclick = () => { d.showModal(); v.play().catch(() => {}); };
-      document.getElementById('videoClose').onclick = () => d.close();
-      d.onclick = e => { if (e.target === d) d.close(); };
+      const intro = document.getElementById('intro')
+      const narrow = matchMedia('(max-width: 680px) and (orientation:portrait)')
+      function placeVideo(){
+        const holder=document.querySelector(narrow.matches?'header nav':'#modes')
+        holder.append(intro)
+      }
+      placeVideo()
+      narrow.addEventListener('change',placeVideo)
+      intro.onclick = () => { d.showModal(); v.play().catch(() => {}); };
+      const closeVideo=()=>{v.pause();d.close()}
+      document.getElementById('videoClose').onclick=closeVideo
+      d.onclick = e => { if (e.target === d) closeVideo(); };
       d.onclose = () => v.pause();
       // Keep the 3D viewer's keyboard shortcuts from firing while the video is open.
       d.addEventListener('keydown', e => e.stopPropagation());
