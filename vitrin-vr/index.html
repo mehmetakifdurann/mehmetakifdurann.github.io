@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>AeroScan X1 • İnteraktif 3D Vitrin | Mehmet Akif Duran</title>
   <meta name="theme-color" content="#11151b">
-  <meta name="description" content="AeroScan X1 konsept drone’u 360° keşfedin. Rengini değiştirin, parçalarına ayırın ve WebXR ile gerçek ölçekte inceleyin.">
+  <meta name="description" content="AeroScan X1 konsept drone’u 360° keşfedin. Üretim hattını izleyin, drone’u kendiniz monte edin ve WebXR ile inceleyin.">
   <meta property="og:image" content="https://mehmetakifduran.tech/vitrin-vr/preview.jpg">
   <link rel="icon" href="./mark.svg">
-  <script type="module" crossorigin src="./assets/index-BYWJnXPP.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-j5yDwdzS.css">
+  <script type="module" crossorigin src="./assets/index-ByD7yP8B.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CIrBUnz4.css">
 </head>
 <body>
-  <main id="viewer" aria-label="AeroScan X1 üç boyutlu ürün vitrini">
+  <main id="viewer" data-mode="showroom" aria-label="AeroScan X1 üç boyutlu ürün vitrini">
     <canvas id="scene" tabindex="0" aria-label="3D drone. Döndürmek için sürükleyin veya ok tuşlarını, yakınlaştırmak için artı ve eksi tuşlarını kullanın."></canvas>
     <header>
       <div class="brand">
@@ -25,6 +25,39 @@
         <button id="vr" data-icon="vr">VR’da İncele</button>
       </nav>
     </header>
+    <div id="modes" role="group" aria-label="Deneyim seçimi">
+      <button id="showroom" data-icon="cube" aria-pressed="true">3D Vitrin</button>
+      <button id="factory" data-icon="factory" aria-pressed="false">Üretim hattı</button>
+      <button id="manual" data-icon="tool" aria-pressed="false">Kendin monte et</button>
+    </div>
+    <section id="assembly" hidden aria-label="Montaj">
+      <div id="transport" class="panel" hidden>
+        <div class="transport-row">
+          <button id="play" class="ico" aria-label="Duraklat" data-icon="pause"></button>
+          <div class="stage-label" aria-live="polite"><small id="station"></small><strong id="stationName"></strong></div>
+          <output id="elapsed"></output>
+          <button id="rate" title="Oynatma hızı" aria-label="Oynatma hızı">1×</button>
+          <button id="sound" class="ico" data-icon="sound" aria-label="Sesi kapat"></button>
+          <button id="replay" class="ico" data-icon="reset" aria-label="Baştan oynat"></button>
+        </div>
+        <div id="timeline" aria-label="İstasyon seçimi"></div>
+      </div>
+      <div id="workbench" hidden>
+        <button id="target" aria-label="Parçayı buraya yerleştir" hidden></button>
+        <div id="tray" class="panel">
+          <button id="piece" aria-pressed="false"><canvas width="280" height="172" aria-hidden="true"></canvas><span data-icon="drag"></span></button>
+          <div class="piece-label"><small id="step"></small><strong id="pieceName"></strong>
+          <p id="instruction" aria-live="polite"></p></div>
+          <div id="stats"><strong id="score"></strong><output id="clock"></output>
+          <button id="restart" data-icon="reset" aria-label="Montaja baştan başla" title="Montaja baştan başla"></button></div>
+          <div id="track"><div id="completion"></div></div>
+        </div>
+      </div>
+      <div id="summary" class="panel" hidden>
+        <div aria-live="polite"><small id="resultTitle"></small><strong id="result"></strong></div>
+        <div class="actions"><button id="again" data-icon="reset"></button><button id="continue"></button></div>
+      </div>
+    </section>
     <div id="pins" role="group" aria-label="Bileşenler"></div>
     <aside id="card" hidden aria-live="polite">
       <button class="ico" data-icon="close" aria-label="Genel görünüme dön" id="close"></button>
