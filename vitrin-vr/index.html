@@ -8,8 +8,8 @@
   <meta name="description" content="AeroScan X1 konsept drone’u 360° keşfedin. Üretim hattını izleyin, drone’u kendiniz monte edin ve WebXR ile inceleyin.">
   <meta property="og:image" content="https://mehmetakifduran.tech/vitrin-vr/preview.jpg">
   <link rel="icon" href="./mark.svg">
-  <script type="module" crossorigin src="./assets/index-DbmhkltA.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CyqYoZhY.css">
+  <script type="module" crossorigin src="./assets/index-kRHz57uW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DgZ8O2VR.css">
 </head>
 <body>
   <main id="viewer" data-mode="showroom" aria-label="AeroScan X1 üç boyutlu ürün vitrini">
@@ -29,7 +29,7 @@
       <button id="showroom" data-icon="cube" aria-pressed="true">3D Vitrin</button>
       <button id="factory" data-icon="factory" aria-pressed="false">Üretim hattı</button>
       <button id="manual" data-icon="tool" aria-pressed="false">Kendin monte et</button>
-      <button id="intro" class="intro" data-icon="play" aria-haspopup="dialog" aria-label="Tanıtımı izle" title="Tanıtımı izle"><img src="./tanitim-poster.jpg" width="80" height="45" alt=""><span>Tanıtımı izle</span><time datetime="PT54S">0:54</time></button>
+      <button id="intro" class="intro" data-icon="play" aria-haspopup="dialog" aria-controls="videoDialog" aria-label="Tanıtımı izle" title="Tanıtımı izle"><img src="./tanitim-poster.jpg" width="80" height="45" alt=""><span>Tanıtımı izle</span><span class="film-count">2 film</span></button>
     </div>
     <section id="assembly" hidden aria-label="Montaj">
       <div id="transport" class="panel" hidden>
@@ -115,15 +115,44 @@
       <small>AeroScan X1 / WebXR</small><h2 id="dialogTitle"></h2>
       <div id="content"></div>
     </dialog>
-    <dialog id="videoDialog" aria-label="AeroScan X1 tanıtım videosu">
-      <button class="ico" id="videoClose" data-icon="close" aria-label="Kapat"></button>
-      <video id="introVideo" controls playsinline preload="none" poster="./tanitim-poster.jpg" src="./tanitim.mp4"></video>
+    <dialog id="videoDialog" aria-labelledby="filmTitle">
+      <div class="film-bar">
+        <button id="filmBack" data-icon="prev" hidden>Filmler</button>
+        <div>
+          <small>AeroScan X1</small>
+          <h2 id="filmTitle">Tanıtım filmleri</h2>
+        </div>
+        <button class="ico" id="videoClose" data-icon="close" aria-label="Kapat"></button>
+      </div>
+      <div id="filmChoices">
+        <button data-film="./tanitim.mp4">
+          <img src="./tanitim-poster.jpg" alt="" width="1280" height="720">
+          <span data-icon="play"></span>
+          <strong>Sinematik Tanıtım</strong>
+          <time datetime="PT54S">0:54</time>
+        </button>
+        <button data-film="./animasyon.mp4">
+          <img src="./animasyon-poster.jpg" alt="" width="1280" height="720" loading="lazy">
+          <span data-icon="play"></span>
+          <strong>3D Animasyon</strong>
+          <time datetime="PT1M13S">1:13</time>
+        </button>
+      </div>
+      <video id="introVideo" aria-labelledby="filmTitle" controls playsinline preload="none" hidden></video>
+      <p id="filmError" role="alert" hidden>Video oynatılamadı. <a target="_blank" rel="noopener">Filmi ayrı sekmede aç</a></p>
     </dialog>
   </main>
   <script>
     (() => {
-      const d = document.getElementById('videoDialog'), v = document.getElementById('introVideo');
+      const dialog = document.getElementById('videoDialog')
+      const video = document.getElementById('introVideo')
       const intro = document.getElementById('intro')
+      const title = document.getElementById('filmTitle')
+      const choices = document.getElementById('filmChoices')
+      const back = document.getElementById('filmBack')
+      const error = document.getElementById('filmError')
+      const menuTitle = title.textContent
+      let selected
       const narrow = matchMedia('(max-width: 680px) and (orientation:portrait)')
       function placeVideo(){
         const holder=document.querySelector(narrow.matches?'header nav':'#modes')
@@ -131,13 +160,46 @@
       }
       placeVideo()
       narrow.addEventListener('change',placeVideo)
-      intro.onclick = () => { d.showModal(); v.play().catch(() => {}); };
-      const closeVideo=()=>{v.pause();d.close()}
-      document.getElementById('videoClose').onclick=closeVideo
-      d.onclick = e => { if (e.target === d) closeVideo(); };
-      d.onclose = () => v.pause();
-      // Keep the 3D viewer's keyboard shortcuts from firing while the video is open.
-      d.addEventListener('keydown', e => e.stopPropagation());
+      intro.onclick = () => {
+        dialog.showModal()
+        choices.querySelector('button').focus()
+      }
+      for (const button of choices.querySelectorAll('button')) {
+        button.onclick = () => {
+          selected = button
+          title.textContent = button.querySelector('strong').textContent
+          choices.hidden = true
+          back.hidden = video.hidden = false
+          video.poster = button.querySelector('img').src
+          video.src = button.dataset.film
+          video.focus()
+          // Oynatma izni verilmezse yerleşik oynat düğmesi kullanılabilir.
+          video.play().catch(() => {})
+        }
+      }
+      function showChoices(){
+        video.pause()
+        video.removeAttribute('src')
+        video.load()
+        video.hidden = back.hidden = error.hidden = true
+        title.textContent = menuTitle
+        choices.hidden = false
+        if (dialog.open) selected.focus()
+      }
+      video.onerror = () => {
+        if (!video.hasAttribute('src')) return
+        error.querySelector('a').href = video.src
+        error.hidden = false
+      }
+      back.onclick = showChoices
+      document.getElementById('videoClose').onclick = () => dialog.close()
+      dialog.onclick = e => {
+        if (e.target !== dialog) return
+        const r = dialog.getBoundingClientRect()
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close()
+      }
+      dialog.onclose = showChoices
+      dialog.addEventListener('keydown', e => e.stopPropagation())
     })();
   </script>
 </body>
