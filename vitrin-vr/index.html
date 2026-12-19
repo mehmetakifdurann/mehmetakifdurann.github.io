@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AeroScan X1 • İnteraktif 3D Vitrin | Mehmet Akif Duran</title>
+  <meta name="theme-color" content="#11151b">
+  <meta name="description" content="AeroScan X1 konsept drone’u 360° keşfedin. Rengini değiştirin, parçalarına ayırın ve WebXR ile gerçek ölçekte inceleyin.">
+  <meta property="og:image" content="https://mehmetakifduran.tech/vitrin-vr/preview.jpg">
+  <link rel="icon" href="./mark.svg">
+  <script type="module" crossorigin src="./assets/index-BYWJnXPP.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-j5yDwdzS.css">
+</head>
+<body>
+  <main id="viewer" aria-label="AeroScan X1 üç boyutlu ürün vitrini">
+    <canvas id="scene" tabindex="0" aria-label="3D drone. Döndürmek için sürükleyin veya ok tuşlarını, yakınlaştırmak için artı ve eksi tuşlarını kullanın."></canvas>
+    <header>
+      <div class="brand">
+        <img width="51" height="45" src="./mark.svg" alt="">
+        <div><h1>AeroScan <em>X1</em></h1><p>Endüstriyel drone</p></div>
+      </div>
+      <nav aria-label="Vitrin seçenekleri">
+        <button class="ico" id="help" aria-label="Kullanım kılavuzu" title="Kullanım kılavuzu" data-icon="help"></button>
+        <button class="ico" id="full" aria-label="Tam ekran" title="Tam ekran" data-icon="full"></button>
+        <button id="vr" data-icon="vr">VR’da İncele</button>
+      </nav>
+    </header>
+    <div id="pins" role="group" aria-label="Bileşenler"></div>
+    <aside id="card" hidden aria-live="polite">
+      <button class="ico" data-icon="close" aria-label="Genel görünüme dön" id="close"></button>
+      <small id="partNum"></small>
+      <h2 id="partTitle"></h2>
+      <p id="partText"></p>
+      <div class="pager">
+        <button class="ico" id="prev" aria-label="Önceki parça" data-icon="prev"></button>
+        <button class="ico" id="next" aria-label="Sonraki parça" data-icon="next"></button>
+      </div>
+    </aside>
+    <div id="zoom">
+      <button class="ico" id="plus" data-icon="plus" aria-label="Yakınlaştır" title="Yakınlaştır"></button>
+      <button class="ico" id="minus" data-icon="minus" aria-label="Uzaklaştır" title="Uzaklaştır"></button>
+    </div>
+    <footer>
+      <div class="dock">
+        <div class="colors" role="group" aria-label="Gövde rengi">
+          <div class="swatches">
+            <button aria-label="Karbon siyahı" title="Karbon siyahı" style="--c:#3f434a" aria-pressed="true"></button>
+            <button aria-label="Endüstriyel turuncu" title="Endüstriyel turuncu" style="--c:#ff6921" aria-pressed="false"></button>
+            <button aria-label="Buz beyazı" title="Buz beyazı" style="--c:#e7edf4" aria-pressed="false"></button>
+            <button aria-label="Mat haki" title="Mat haki" style="--c:#888c69" aria-pressed="false"></button>
+          </div>
+          <span id="colorName" aria-live="polite">Karbon siyahı</span>
+        </div>
+        <i></i>
+        <button id="explode" aria-pressed="false" data-icon="layers"><span>Parçalarına ayır</span></button>
+        <button id="power" aria-pressed="false" data-icon="prop"><span>Motorları çalıştır</span></button>
+        <i></i>
+        <button id="toggle" aria-pressed="true" data-icon="pin"><span>Bilgi noktaları</span></button>
+        <button id="reset" data-icon="reset"><span>Sıfırla</span></button>
+      </div>
+      <div class="tips" aria-hidden="true"><span data-icon="drag">Sürükle ve döndür</span><b>·</b><span data-icon="mouse">Kaydır ve yakınlaş</span><b>·</b><span data-icon="click">Noktalara tıkla</span></div>
+    </footer>
+    <div id="notice" role="status" hidden></div>
+    <div id="loading" role="status">
+      <img src="./mark.svg" alt="" width="58"><strong>AeroScan X1</strong>
+      <progress max="100" value="0"></progress>
+      <span>Model yükleniyor · %0</span>
+    </div>
+    <noscript>3D vitrin için tarayıcınızda JavaScript’i etkinleştirin.</noscript>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <button class="ico" id="dismiss" data-icon="close" aria-label="Kapat" autofocus></button>
+      <small>AeroScan X1 / WebXR</small><h2 id="dialogTitle"></h2>
+      <div id="content"></div>
+    </dialog>
+  </main>
+</body>
+</html>
